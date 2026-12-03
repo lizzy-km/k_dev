@@ -4,13 +4,41 @@ import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ExternalLink, Github, Eye } from 'lucide-react';
+import { ExternalLink, Github, Eye, Server } from 'lucide-react';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
+type Project = {
+  title: string;
+  description: string;
+  image?: string;
+  liveUrl?: string;
+  githubUrl: string;
+  tags: string[];
+  features: string[];
+};
+
 export function Projects() {
   const domain = 'quix-dev.online'
-  const projects = [
+  const projects: Project[] = [
+    {
+      title: "Frontend Builder (Tweak)",
+      description: "A no-code visual editor: paste a web page from ChatGPT, Claude or Gemini, click what you want to change, and download it again.",
+      image: PlaceHolderImages.find(img => img.id === 'frontend-builder')?.imageUrl,
+      liveUrl: "https://github.com/lizzy-km/frontend-editor",
+      githubUrl: "https://github.com/lizzy-km/frontend-editor",
+      tags: ["React", "Vite", "TypeScript", "Firebase"],
+      features: ["Paste Any AI-Generated Page", "Click, Drag & Resize Editing", "Computer / Tablet / Phone Views", "Export HTML, ZIP or PNG"]
+    },
+    {
+      title: "Server Panel",
+      description: "A self-hosted control panel that manages Amazon Linux servers over SSH, where every task is a button instead of a command.",
+      image: undefined,
+      liveUrl: undefined,
+      githubUrl: "https://github.com/lizzy-km/server-panel",
+      tags: ["Node.js", "SSH / SFTP", "Docker", "nginx"],
+      features: ["Live Monitoring & Alerts", "Git Deploys with Auto-Rollback", "Docker, Compose & Domains + SSL", "File Manager, Logs, Cron & Terminal"]
+    },
     // {
     //   title: "React + Firebase Social Media",
     //   description: "A full-featured Instagram/Facebook clone with real-time updates, story features, and messaging.",
@@ -74,17 +102,25 @@ export function Projects() {
             <Card key={idx} className="group  bg-card border-border flex flex-col h-full hover:border-primary/50 transition-colors">
               <div className=" ">
                 <div className="relative aspect-video overflow-clip rounded-t-md">
-                  <Image
-                    src={project.image || 'https://placehold.co/600x400'}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    data-ai-hint="software project screenshot"
-                  />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      data-ai-hint="software project screenshot"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-secondary to-background transition-transform duration-500 group-hover:scale-110">
+                      <Server className="h-16 w-16 text-primary/60" aria-hidden />
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                    <Button asChild size="icon" variant="secondary" className="rounded-full">
-                      <Link target="_blank"  href={project.liveUrl} ><Eye className="h-5 w-5" /></Link>
-                    </Button>
+                    {project.liveUrl && (
+                      <Button asChild size="icon" variant="secondary" className="rounded-full">
+                        <Link target="_blank" href={project.liveUrl} aria-label={`${project.title} live demo`}><Eye className="h-5 w-5" /></Link>
+                      </Button>
+                    )}
                     <Button asChild size="icon" variant="secondary" className="rounded-full">
                       <Link href={project.githubUrl} target="_blank"><Github className="h-5 w-5" /></Link>
                     </Button>
@@ -116,9 +152,11 @@ export function Projects() {
                 </div>
               </CardContent>
               <CardFooter className="pt-0 flex gap-4">
-                <Button asChild variant="outline" size="sm" className="flex-1">
-                  <Link target="_blank" href={project.liveUrl} >Live Demo <ExternalLink className="ml-2 h-4 w-4" /></Link>
-                </Button>
+                {project.liveUrl && (
+                  <Button asChild variant="outline" size="sm" className="flex-1">
+                    <Link target="_blank" href={project.liveUrl} >Live Demo <ExternalLink className="ml-2 h-4 w-4" /></Link>
+                  </Button>
+                )}
                 <Button asChild variant="outline" size="sm" className="flex-1">
                   <Link href={project.githubUrl} target="_blank" >Source <Github className="ml-2 h-4 w-4" /></Link>
                 </Button>
