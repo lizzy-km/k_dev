@@ -149,9 +149,6 @@ export function Experience() {
             <p className="text-sm text-muted-foreground leading-relaxed">
               I don't just write code. I solve business problems with engineering solutions. My experience with transactional systems (Point/Wallet) has taught me the importance of security, real-time feedback, and user experience.
             </p>
-            <div className="flex items-center gap-2 text-primary font-bold text-sm">
-              <CheckCircle2 className="h-4 w-4" /> Available immediately
-            </div>
           </motion.div>
         </div>
       </div>
