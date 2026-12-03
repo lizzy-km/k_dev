@@ -2,10 +2,11 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Mail, ArrowRight } from 'lucide-react';
-import { motion } from "motion/react"
+import { MotionConfig, motion } from "motion/react"
 
 export function Hero() {
   return (
+    <MotionConfig reducedMotion="user">
     <section className="relative min-h-screen flex overflow-clip items-center pt-20 ">
       {/* Background decoration */}
       <div className="absolute top-1/4 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10" />
@@ -18,17 +19,15 @@ export function Hero() {
               <motion.span initial={{ opacity: 0, y: 80 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="inline-block py-1 px-3 rounded-full bg-secondary border border-primary/20 text-xs font-bold text-primary tracking-widest uppercase">
                 Available for New Projects
               </motion.span>
-              <motion.h1 className="text-5xl md:text-7xl font-extrabold leading-tight tracking-tighter">
-                <motion.p transition={{ duration: 0.3 }} initial={{ opacity: 0, scale: 20, y: -2000 }} animate={{ opacity: 1, scale: 1, y: 0 }}>Crafting</motion.p>
-                <motion.div transition={{ duration: 0.5 }} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1, x: 0 }} className="gradient-text">Exceptional</motion.div>
-                <motion.p transition={{ duration: 0.7 }} initial={{ opacity: 0, scale: 20, y: 2000 }} animate={{ opacity: 1, scale: 1, y: 0 }}>Digital Experiences</motion.p>
-
-
-              </motion.h1>
-              <h1 className="text-lg md:text-xl text-muted-foreground max-w-lg leading-relaxed">
-                Hi, I'm <span className="text-primary font-bold">Kaung Myat Soe</span>.
-                A React Developer with a focus on building scalable applications and intuitive user interfaces.
+              <h1 className="text-5xl md:text-7xl font-extrabold leading-tight tracking-tighter">
+                <motion.span initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="block">Crafting</motion.span>
+                <motion.span initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.12 }} className="block gradient-text">Exceptional</motion.span>
+                <motion.span initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.24 }} className="block">Digital Experiences</motion.span>
               </h1>
+              <p className="text-lg md:text-xl text-muted-foreground max-w-lg leading-relaxed">
+                Hi, I&apos;m <span className="text-primary font-bold">Kaung Myat Soe</span>.
+                A React developer building scalable HR and fintech applications with clean, intuitive interfaces.
+              </p>
             </div>
 
             <div className="flex flex-wrap gap-4">
@@ -40,23 +39,23 @@ export function Hero() {
                 </motion.a>
               </Button>
               <div className="flex items-center gap-4">
-                <motion.a initial={{ opacity: 0, scale: 0.2, x: 0 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.4 }} href="https://github.com/lizzy-km" className="p-3 bg-secondary rounded-full hover:bg-primary/20 transition-colors">
+                <motion.a initial={{ opacity: 0, scale: 0.2, x: 0 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.4 }} href="https://github.com/lizzy-km" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-3 bg-secondary rounded-full hover:bg-primary/20 transition-colors">
                   <Github className="h-6 w-6" />
                 </motion.a>
-                <motion.a initial={{ opacity: 0, scale: 0.6, x: 0 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.2 }} href="https://www.linkedin.com/in/vincexoy/" target="_blank" className="p-3 bg-secondary rounded-full hover:bg-primary/20 transition-colors">
+                <motion.a initial={{ opacity: 0, scale: 0.6, x: 0 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.2 }} href="https://www.linkedin.com/in/vincexoy/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-3 bg-secondary rounded-full hover:bg-primary/20 transition-colors">
                   <Linkedin className="h-6 w-6" />
                 </motion.a>
-                <motion.a initial={{ opacity: 0, scale: 0.2, x: 0 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.4 }} href="mailto:kaungmyatsoe.devk@gmail.com" className="p-3 bg-secondary rounded-full hover:bg-primary/20 transition-colors">
+                <motion.a initial={{ opacity: 0, scale: 0.2, x: 0 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 0.4 }} href="mailto:kaungmyatsoe.devk@gmail.com" aria-label="Email" className="p-3 bg-secondary rounded-full hover:bg-primary/20 transition-colors">
                   <Mail className="h-6 w-6" />
                 </motion.a>
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border/50 max-w-md">
-              <motion.div className="text-center">
+              <div>
                 <motion.p initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }} className="text-3xl font-bold">2+</motion.p>
                 <p className="text-xs text-muted-foreground uppercase tracking-widest">Years Experience</p>
-              </motion.div>
+              </div>
               <div>
                 <motion.p initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }} className="text-3xl font-bold">5+</motion.p>
                 <p className="text-xs text-muted-foreground uppercase tracking-widest">Projects Delivered</p>
@@ -95,5 +94,6 @@ export function Hero() {
         </div>
       </div>
     </section>
+    </MotionConfig>
   );
 }

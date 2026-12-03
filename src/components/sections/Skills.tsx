@@ -1,19 +1,7 @@
 
 import React from 'react';
-import { motion, Variant, Variants } from "framer-motion";
 
-import {
-  Code2,
-  Layout,
-  Database,
-  Server,
-  Smartphone,
-  UserCircle2,
-  Zap,
-  CheckCircle2,
-  GitBranch,
-  Layers
-} from 'lucide-react';
+import { Code2, UserCircle2, Zap, GitBranch, Layers, Smartphone, Server } from 'lucide-react';
 import SkillCard from '../ui/SkillCard';
 
 export function Skills() {
@@ -47,20 +35,13 @@ export function Skills() {
   ];
 
 
-  const marqueeVariants: Variants = {
-    animate: {
-      x: ['0%', '-150%'], // Adjust -1035 based on your content width
-      transition: {
-        x: {
-          repeat: Infinity,
-          repeatType: "mirror",
-          duration: 25,
-          ease: "linear",
-        },
-      },
-    },
-  };
-
+  const tools = [
+    { name: "Git / GitHub", Icon: GitBranch },
+    { name: "Agile / Scrum", Icon: Layers },
+    { name: "Responsive Design", Icon: Smartphone },
+    { name: "Axios", Icon: Server },
+    { name: "Performance Tuning", Icon: Zap },
+  ];
 
   return (
     <section id="skills" className="bg-secondary/30">
@@ -88,88 +69,15 @@ export function Skills() {
           ))}
         </div>
 
-        <div className="mt-20 w-[100%] overflow-clip mx-auto ">
+        <div className="mt-20">
           <h3 className="text-center text-sm font-bold uppercase tracking-widest text-muted mb-8">Tools I work with daily</h3>
-
-          <div className=' flex flex-row gap-[40] justify-between max-w-[70%] mx-auto overflow-hidden  ' >
-            {
-              [0, 1, 3, 4].map((_, idx) => <motion.div key={idx}
-
-                variants={marqueeVariants as Variants}
-                animate="animate"
-                className="flex w-auto  justify-center gap-8 ">
-
-                <motion.div key={idx} initial={{
-                  opacity: 0.5
-                }} whileHover={{
-                  opacity: 1
-                }} className="flex items-center gap-2"><GitBranch className="h-6 w-6" /> <span className="font-bold">Git/GitHub</span></motion.div>
-                <motion.div initial={{
-                  opacity: 0.5
-                }} whileHover={{
-                  opacity: 1
-                }} className="flex w-[150] items-center gap-2"><Zap className="h-6 w-6" /> <span className="font-bold">Fast Refresh</span></motion.div>
-                <motion.div initial={{
-                  opacity: 0.5
-                }} whileHover={{
-                  opacity: 1
-                }} className="flex items-center gap-2"><Layers className="h-6 w-6" /> <span className="font-bold">Agile/Scrum</span></motion.div>
-                <motion.div initial={{
-                  opacity: 0.5
-                }} whileHover={{
-                  opacity: 1
-                }} className="flex items-center gap-2"><Smartphone className="h-6 w-6" /> <span className="font-bold">Responsive</span></motion.div>
-                <motion.div initial={{
-                  opacity: 0.5
-                }} whileHover={{
-                  opacity: 1
-                }} className="flex items-center gap-2"><Server className="h-6 w-6" /> <span className="font-bold">Axios</span></motion.div>
-              </motion.div>
-              )
-            }
-
-
-            {/* <motion.div initial={{ x: '100%' }} animate={{
-              x: '-100%',
-
-            }}
-              transition={
-                {
-                  type: 'tween',
-                  repeat: Infinity,
-                  duration: 20,
-                  delay: 3
-                }
-              }
-              className="flex w-auto justify-center gap-8 ">
-              <motion.div initial={{
-                opacity: 0.5
-              }} whileHover={{
-                opacity: 1
-              }} className="flex items-center gap-2"><GitBranch className="h-6 w-6" /> <span className="font-bold">Git/GitHub</span></motion.div>
-              <motion.div initial={{
-                opacity: 0.5
-              }} whileHover={{
-                opacity: 1
-              }} className="flex w-[150] items-center gap-2"><Zap className="h-6 w-6" /> <span className="font-bold">Fast Refresh</span></motion.div>
-              <motion.div initial={{
-                opacity: 0.5
-              }} whileHover={{
-                opacity: 1
-              }} className="flex items-center gap-2"><Layers className="h-6 w-6" /> <span className="font-bold">Agile/Scrum</span></motion.div>
-              <motion.div initial={{
-                opacity: 0.5
-              }} whileHover={{
-                opacity: 1
-              }} className="flex items-center gap-2"><Smartphone className="h-6 w-6" /> <span className="font-bold">Responsive</span></motion.div>
-              <motion.div initial={{
-                opacity: 0.5
-              }} whileHover={{
-                opacity: 1
-              }} className="flex items-center gap-2"><Server className="h-6 w-6" /> <span className="font-bold">Axios</span></motion.div>
-            </motion.div> */}
-          </div>
-
+          <ul className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
+            {tools.map(({ name, Icon }) => (
+              <li key={name} className="flex items-center gap-2 rounded-full border border-border/60 bg-card/50 px-4 py-2 text-sm font-semibold text-foreground/80 hover:text-primary hover:border-primary/50 transition-colors">
+                <Icon className="h-4 w-4" aria-hidden /> {name}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

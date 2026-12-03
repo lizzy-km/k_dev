@@ -4,7 +4,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { Download, DownloadCloud, DownloadIcon, Menu, X } from 'lucide-react';
+import { DownloadCloud, Menu, X } from 'lucide-react';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,7 +14,7 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -34,9 +34,7 @@ export function Navbar() {
     )}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
         <Link href="/" className="text-xl font-headline font-bold tracking-tighter text-primary">
-        <h1 className="text-xl font-headline font-bold tracking-tighter text-primary">
           KAUNG<span className="text-muted">.DEV</span>
-        </h1>
         </Link>
 
         {/* Desktop Nav */}
@@ -69,6 +67,8 @@ export function Navbar() {
         {/* Mobile Nav Toggle */}
         <button 
           className="md:hidden text-foreground"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X /> : <Menu />}
@@ -89,6 +89,14 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
+            <Link
+              download
+              href="/Kaung_Myat_Soe_Front_End_Developer.pdf"
+              className="mt-2 inline-flex items-center justify-center bg-primary text-primary-foreground px-4 py-3 rounded-md font-bold"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Download CV <DownloadCloud className="ml-2 h-5 w-5" />
+            </Link>
           </div>
         </div>
       )}
