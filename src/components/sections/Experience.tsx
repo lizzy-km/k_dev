@@ -20,7 +20,7 @@ export function Experience() {
       company: "Judgify",
       role: "Frontend Developer",
       period: "May 2026 - Present",
-      description: "Building and maintaining frontend features for the Judgify platform."
+      description: "Frontend developer on Judgify, a cloud-based platform for running awards, contests and competitions, covering online entry submissions, judging workflows, public voting and winner selection."
     },
     {
       company: "Digital Base",
