@@ -17,7 +17,7 @@ export function Hero() {
           <div className="space-y-8">
             <div className="space-y-4">
               <motion.span initial={{ opacity: 0, y: 80 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="inline-block py-1 px-3 rounded-full bg-secondary border border-primary/20 text-xs font-bold text-primary tracking-widest uppercase">
-                Available for New Projects
+                Open to Freelance
               </motion.span>
               <h1 className="text-5xl md:text-7xl font-extrabold leading-tight tracking-tighter">
                 <motion.span initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="block">Crafting</motion.span>
