@@ -34,7 +34,7 @@ export function Projects() {
       title: "Server Panel",
       description: "A self-hosted control panel that manages Amazon Linux servers over SSH, where every task is a button instead of a command.",
       image: PlaceHolderImages.find(img => img.id === 'server-panel')?.imageUrl,
-      liveUrl: undefined,
+      liveUrl: `https://panel.${domain}/`,
       githubUrl: "https://github.com/lizzy-km/server-panel",
       tags: ["Node.js", "SSH / SFTP", "Docker", "nginx"],
       features: ["Live Monitoring & Alerts", "Git Deploys with Auto-Rollback", "Docker, Compose & Domains + SSL", "File Manager, Logs, Cron & Terminal"]
