@@ -4,12 +4,28 @@ import { Badge } from '@/components/ui/badge';
 import { Briefcase, GraduationCap, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  location?: string;
+  description: string;
+  duties?: string[];
+  skills?: string[];
+};
+
 export function Experience() {
-  const experiences = [
+  const experiences: Experience[] = [
+    {
+      company: "Judgify",
+      role: "Frontend Developer",
+      period: "May 2026 - Present",
+      description: "Building and maintaining frontend features for the Judgify platform."
+    },
     {
       company: "Digital Base",
       role: "React Developer",
-      period: "2025 - Present",
+      period: "2025 - Apr 2026",
       location: "Yangon, Myanmar",
       description: "Leading frontend development for large-scale enterprise applications with a focus on HR and financial systems.",
       duties: [
@@ -62,7 +78,7 @@ export function Experience() {
                   <div>
                     <h4 className="text-2xl font-bold text-primary">{exp.role}</h4>
                     <p className="text-lg font-semibold flex items-center gap-2">
-                      {exp.company} <span className="text-muted text-sm font-normal">• {exp.location}</span>
+                      {exp.company} {exp.location && <span className="text-muted text-sm font-normal">• {exp.location}</span>}
                     </p>
                   </div>
                   <Badge variant="secondary" className="font-code py-1 px-3">
@@ -72,6 +88,7 @@ export function Experience() {
                 <p className="text-muted-foreground">{exp.description}</p>
               </div>
 
+              {exp.duties && (
               <div className="space-y-4">
                 <p className="text-sm font-bold uppercase tracking-widest text-muted">Key Responsibilities</p>
                 <ul className="space-y-3">
@@ -83,12 +100,15 @@ export function Experience() {
                   ))}
                 </ul>
               </div>
+              )}
 
+              {exp.skills && (
               <div className="flex flex-wrap gap-2 pt-4">
                 {exp.skills.map((skill, sIdx) => (
                   <Badge key={sIdx} variant="outline" className="border-primary/30">{skill}</Badge>
                 ))}
               </div>
+              )}
             </div>
           ))}
         </div>
