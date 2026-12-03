@@ -22,15 +22,16 @@ export function Experience() {
       period: "May 2026 - Present",
       description: "Frontend developer on Judgify, a cloud-based platform for running awards, contests and competitions, covering online entry submissions, judging workflows, public voting and winner selection.",
       duties: [
-        "Built and extended Judgify's drag-and-drop landing page builder, including property panels for flexbox layout, sizing, spacing, borders, shadows, backgrounds and typography.",
-        "Shipped content widgets: countdown timers, icon blocks (Iconify, 200k+ icons), social links, separators, tabs, and Google Maps, YouTube, Vimeo and web page embeds.",
-        "Created an animation system with hover, click, auto and on-view triggers, per-effect timing and easing, presets and live visual editors.",
-        "Built an in-editor image editor (crop, scale, rotate, export) and \"My Components\" for saving reusable sub-templates and dropping them onto other pages.",
-        "Improved the editing experience with drag-to-move elements, drop-position indicators, desktop/tablet/mobile views, a dark-theme UI redesign and delete confirmations.",
-        "Hardened the app with HTML sanitizing, URL validation, and a fetch monitor that aborts duplicate requests.",
+        "Built and extended Judgify's drag-and-drop landing page builder: property panels for flexbox and CSS grid layout, per-device responsive styles, spacing, borders, gradients, shadows and typography, plus multi-select editing and keyboard shortcuts.",
+        "Shipped 20+ content widgets and ready-made templates, including countdowns, charts, timelines, FAQs, pricing toggles, testimonial sliders, icon blocks (Iconify, 200k+ icons), embeds, and Hero, NavBar and Footer templates with multiple layouts.",
+        "Created an animation system with hover, click, auto and on-view triggers, per-effect timing and easing, presets and live visual editors, and an in-editor image editor (crop, scale, rotate, export).",
+        "Built Import HTML, which turns pasted or uploaded HTML into an editable block tree with CSS/JS kept, along with exact-round-trip HTML export and Vite + React + TypeScript project export; made large imports about 10x faster.",
+        "Hardened the app with XSS protection, a sandboxed preview, URL and page-JS sanitizing, encrypted page code on save, and a fetch monitor that aborts duplicate requests.",
+        "Localized the editor UI into 14 languages and added onboarding: a guided tour, hint popovers and first-time empty-state guidance.",
+        "Added test coverage with a Vitest suite and Playwright end-to-end tests for the editor.",
         "Built the Fees Setup app (event payments, prices and fees) from scratch with Vite, React 19, strict TypeScript, TanStack Query/Form, Zod and a Tiptap rich text editor, and the Promotion Setup app (promotion rules, event timeline, workflow and documents pages)."
       ],
-      skills: ["React", "TypeScript", "Vite", "TanStack Query", "Zod", "Tiptap"]
+      skills: ["React", "TypeScript", "Vite", "TanStack Query", "Zod", "Tiptap", "Playwright", "Vitest"]
     },
     {
       company: "Digital Base",
