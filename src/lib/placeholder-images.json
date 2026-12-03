@@ -35,6 +35,12 @@
       "description": "Tweak, a no-code visual editor for AI-generated web pages.",
       "imageUrl": "/tweak.png",
       "imageHint": "visual web page editor"
+    },
+    {
+      "id": "server-panel",
+      "description": "Server Panel dashboard showing live CPU, memory, network and disk charts.",
+      "imageUrl": "/server-panel.png",
+      "imageHint": "server monitoring dashboard"
     }
   ]
 }

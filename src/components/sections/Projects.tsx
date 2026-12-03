@@ -33,7 +33,7 @@ export function Projects() {
     {
       title: "Server Panel",
       description: "A self-hosted control panel that manages Amazon Linux servers over SSH, where every task is a button instead of a command.",
-      image: undefined,
+      image: PlaceHolderImages.find(img => img.id === 'server-panel')?.imageUrl,
       liveUrl: undefined,
       githubUrl: "https://github.com/lizzy-km/server-panel",
       tags: ["Node.js", "SSH / SFTP", "Docker", "nginx"],
@@ -107,7 +107,7 @@ export function Projects() {
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-110"
                       data-ai-hint="software project screenshot"
                     />
                   ) : (
