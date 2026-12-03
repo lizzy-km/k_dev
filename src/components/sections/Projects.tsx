@@ -23,12 +23,12 @@ export function Projects() {
   const projects: Project[] = [
     {
       title: "Frontend Builder (Tweak)",
-      description: "A no-code visual editor: paste a web page from ChatGPT, Claude or Gemini, click what you want to change, and download it again.",
+      description: "A website builder for people who don't code. Start from AI-written code or a blank page, add pages, menus, sign-in, forms and live data in plain words, then share or download it.",
       image: PlaceHolderImages.find(img => img.id === 'frontend-builder')?.imageUrl,
       liveUrl: `https://builder.${domain}`,
       githubUrl: "https://github.com/lizzy-km/frontend-editor",
       tags: ["React", "Vite", "TypeScript", "Firebase"],
-      features: ["Paste Any AI-Generated Page", "Click, Drag & Resize Editing", "Computer / Tablet / Phone Views", "Export HTML, ZIP or PNG"]
+      features: ["Build by Clicking, No Code", "Works with Code from ChatGPT, Claude & Gemini", "Pages, Menus, Sign-in & Forms", "Share or Download as a React Project"]
     },
     {
       title: "Server Panel",
